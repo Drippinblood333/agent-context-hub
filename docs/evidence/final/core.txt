@@ -1,0 +1,31 @@
+074db34f32f113f36b5511616d8f58ac5f7f05b1
+Python 3.12.14
+git version 2.56.1
+mcp 2.4.0
+{"tasks":2,"revision":"e31677bdf3b115eb38bfafb254fd024720abde4c9f219dd78fccb150e8983f53"}
+test_atomic_replacement_failure (test_hub.TestLedger.test_atomic_replacement_failure) ... ok
+test_concurrent_git_writers_only_one_tip (test_hub.TestLedger.test_concurrent_git_writers_only_one_tip) ... ok
+test_corrupt_log_rejected (test_hub.TestLedger.test_corrupt_log_rejected) ... ok
+test_handoff_retains_objective_and_blocks_wrong_recipient (test_hub.TestLedger.test_handoff_retains_objective_and_blocks_wrong_recipient) ... ok
+test_invalid_actor_and_transition_leave_log_intact (test_hub.TestLedger.test_invalid_actor_and_transition_leave_log_intact) ... ok
+test_lease_blocks_disjoint_commits_from_same_base (test_hub.TestLedger.test_lease_blocks_disjoint_commits_from_same_base) ... ok
+test_metadata_must_be_available_before_use (test_hub.TestLedger.test_metadata_must_be_available_before_use) ... ok
+test_missing_store_no_fallback (test_hub.TestLedger.test_missing_store_no_fallback) ... ok
+test_paginated_queue_and_task_history (test_hub.TestLedger.test_paginated_queue_and_task_history) ... ok
+test_push_only_rewrite_is_rejected (test_hub.TestLedger.test_push_only_rewrite_is_rejected) ... ok
+test_reject_credential_patterns_without_echo (test_hub.TestLedger.test_reject_credential_patterns_without_echo) ... ok
+test_repo_guard (test_hub.TestLedger.test_repo_guard) ... ok
+test_reseed_is_never_an_overwrite (test_hub.TestLedger.test_reseed_is_never_an_overwrite) ... ok
+test_seed_allowlist (test_hub.TestLedger.test_seed_allowlist) ... ok
+test_stale_duplicate_and_locks (test_hub.TestLedger.test_stale_duplicate_and_locks) ... ok
+test_stale_revision_after_note_edit (test_hub.TestLedger.test_stale_revision_after_note_edit) ... ok
+test_symlink_and_limit (test_hub.TestLedger.test_symlink_and_limit) ... ok
+test_unexpected_stop_requires_explicit_takeover (test_hub.TestLedger.test_unexpected_stop_requires_explicit_takeover) ... ok
+test_untrusted_data_not_embedded_or_executed (test_hub.TestLedger.test_untrusted_data_not_embedded_or_executed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.949s
+
+OK
+codex-cli 0.172.0-alpha.2
+PASS static Codex startup instructions, no dynamic result in instructions

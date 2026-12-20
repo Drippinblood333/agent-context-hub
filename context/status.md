@@ -1,0 +1,1 @@
+The core CLI, optional stdio MCP server, Git state branch and recovery skill are available on the development branch. The archived weather trial is under examples/weather. CLI and MCP protocol checks and a public GitHub round trip passed. A mobile-origin session and private GitHub deployment remain unverified.
