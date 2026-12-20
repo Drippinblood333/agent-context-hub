@@ -17,3 +17,8 @@ Startup probe: DEMO-ORBIT-5826.
 - This public checkout accepts only public project facts and synthetic fixtures.
   Keep private state in a separate store. Never push to main. Use branches and PRs.
 - Run `bash verify.sh` for core changes. Run `python3 verify_mcp.py` with the optional SDK for MCP changes.
+
+For an acceptance-only request such as “验收”, make no changes. Report the checked-out
+commit, the startup probe above, the ledger revision, and the ID, state, result and
+evidence of the latest completed task from the selected store. If unavailable, state
+which check failed. Do not infer device origin from these values.
