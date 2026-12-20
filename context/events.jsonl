@@ -1,0 +1,4 @@
+{"id": "sample", "state": "queued", "agent": "demo", "result": "Check sample", "next": "Read fixture", "evidence": "synthetic", "time": "2026-12-20T11:49:15.971241+00:00"}
+{"id": "sample", "state": "active", "agent": "demo", "result": "Reading", "next": "Verify units", "evidence": "synthetic", "time": "2026-12-20T11:49:16.018884+00:00"}
+{"id": "sample", "state": "done", "agent": "demo", "result": "Fixture contains 18 C", "next": "Chart sample", "evidence": "synthetic", "time": "2026-12-20T11:49:16.064402+00:00"}
+{"id": "chart", "state": "queued", "agent": "demo", "result": "Plot sample", "next": "Select scale", "evidence": "synthetic", "time": "2026-12-20T11:49:16.113957+00:00"}

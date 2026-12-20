@@ -1,0 +1,5 @@
+.obsidian/
+.trash/
+.hub-lock/
+__pycache__/
+.env*
