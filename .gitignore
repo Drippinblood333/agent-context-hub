@@ -3,3 +3,7 @@
 .hub-lock/
 __pycache__/
 .env*
+
+*.log
+.venv/
+.ruff_cache/
