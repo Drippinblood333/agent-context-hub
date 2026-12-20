@@ -112,7 +112,7 @@ async def test(samples, use_codex):
             subprocess.run, ["git", "init", "-q", "--bare", "-b", "main", str(bare)], check=True
         )
         store = f"git:{bare}"
-        cli(store, "seed", str(ROOT / "context"))
+        cli(store, "seed", str(ROOT / "examples" / "weather"))
         for i in range(samples):
             async with adapter(store, "receiver") as client:
                 tip = await trial(store, client, i)

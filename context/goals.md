@@ -1,1 +1,1 @@
-Recover the goal and next action of a task across independent clients, with a verifiable revision.
+Let independent, authorized clients resume a project from a small versioned ledger, preserve task objectives and verify handoffs without transferring chat transcripts.

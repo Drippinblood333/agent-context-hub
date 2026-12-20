@@ -1,1 +1,1 @@
-Public fixtures only. No paid inference, external callbacks, or unattended execution in tests.
+This is a public project ledger. Exclude personal state, credentials and private logs. Use independent branches and reviewed changes. No automatic model calls, unattended jobs or privileged installation.

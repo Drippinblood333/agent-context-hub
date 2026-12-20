@@ -28,3 +28,13 @@ Source links pin inspected code. Dates refer to default branch commits (2026, UT
 MIT and Apache-2.0 generally permit commercial use subject to license and notice conditions. Hosted products have separate terms. No third-party source was vendored. Git remains an external executable. Recheck bundled dependencies and rights before distribution.
 
 [Issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues) provide a mobile inbox, but public text is untrusted. Avoid a second task authority. [Actions](https://docs.github.com/en/actions/reference/security/secure-use) can test code, but privileged triggers can expose secrets and [billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) varies by runner. Use direct tests. Follow [just-in-time context retrieval](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and load full history only on demand.
+
+## After the integration trials
+
+A second search for Codex handoffs and Git-backed MCP memory found direct overlap.
+
+- [Project OS for Codex](https://github.com/herry2059/project-os-for-codex/blob/3cb909ab9f61958ae6be7fab54b2fd7c5f933140/mcp/server.mjs) (Apache-2.0, v0.3.0, July 14) exposes scoped context and checked progress through an HTTP-backed MCP service.
+- [TagTeam](https://github.com/MHRabea/tagteam-ai/blob/565afafdd28a59d423be9ff039db6b5ea0f51a34/src/handoff.js) (Apache-2.0, v0.9.8, branch active December 17) tracks Git drift and transcript state. [Catchup](https://github.com/wilbeibi/catchup/blob/61dc421f1ec7ca25b0ceb66cac458742a5d35dce/main.go) (MIT, v1.6.0, December 18) resolves local session histories. This project intentionally avoids reading private client logs.
+- [Commitium](https://github.com/grame-cncm/commitium/blob/0281d75640e98e196d84498a1560b30c07613259/AGENTS.md) (September 7, no detected license or release) also uses Git but directs main-branch writes. No source reused.
+
+Keep this as project infrastructure. A small team switching machines without a permanent daemon may value the isolated Git ref, focused retrieval and reproducible client probes. That combination has not demonstrated enough advantage over existing projects to justify another distribution. Revisit after independent client teams verify mobile and desktop recovery and show demand for hosted access controls or audit support. No willingness-to-pay evidence, license grant, package release or commercial service is assumed.

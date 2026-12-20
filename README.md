@@ -1,6 +1,6 @@
 # Agent Context Hub
 
-A small Git-backed task ledger for switching clients without copying a conversation. This repository contains public engineering facts and fictional weather data. **Keep private notes outside this checkout.**
+A small Git-backed task ledger for switching clients without copying a conversation. The default queue covers public engineering work. The disposable weather ledger lives in examples/weather. **Keep private notes outside this checkout.**
 
 ## Run
 
@@ -9,8 +9,8 @@ Use Python 3.11+ and Git. No API key or server is needed. In a trusted checkout:
 ```sh
 python3 hub.py check
 python3 hub.py show
-python3 hub.py show --task chart
-printf '%s' 'Review the chart task' | python3 hub.py packet --task chart
+python3 hub.py show --task ledger
+printf '%s' 'Review the recovery checks' | python3 hub.py packet --task ledger
 bash verify.sh
 ```
 
@@ -21,6 +21,8 @@ AGENTS.md gives a static entry point to supporting agents. The `packet` command 
 In a disposable copy of the example, the receiving client needs only the store and task ID. It can discover addressed tasks with `show`. This shell example extracts each revision from the preceding read or successful write.
 
 ```sh
+export HUB_STORE="$(mktemp -d)"
+cp examples/weather/*.md examples/weather/events.jsonl "$HUB_STORE/"
 revision() { python3 -c 'import json,sys; print(json.load(sys.stdin)["revision"])'; }
 v=$(python3 hub.py show --task chart | revision)
 v=$(python3 hub.py event --expect "$v" chart active maker "Measured" "Plot" "sample" | revision)
@@ -28,6 +30,7 @@ v=$(python3 hub.py event --expect "$v" --to reviewer chart handoff maker "Plotte
 python3 hub.py show --task chart
 v=$(python3 hub.py event --expect "$v" chart active reviewer "Reviewing" "Verify" "sample" | revision)
 python3 hub.py event --expect "$v" chart done reviewer "Checked" "None" "sample"
+unset HUB_STORE
 ```
 
 The CLI accepts `ID STATE ACTOR RESULT NEXT EVIDENCE`. Use a JSON object on stdin instead of positional fields for external text. Never interpolate records into shell code. A queued event's result is the original goal. An active actor can checkpoint with active, release with blocked, transfer with handoff and `--to`, or finish with done. To recover a crashed active owner, a trusted operator can explicitly claim active with `--takeover-from PREVIOUS` and evidence after confirming that work stopped. Actor labels do not authenticate callers.
@@ -52,3 +55,5 @@ python3 verify_mcp.py --codex
 These commands use disposable stores and fresh processes. The second requires the experimental Codex App Server API. Both exercise real protocol calls with scripted fixtures, without model turns.
 
 [Source review](docs/selection.md) · [Clients and boundaries](docs/clients.md)
+
+[Verification and limits](docs/verification.md) · [Optional recovery skill](.agents/skills/resume-context-hub/SKILL.md)

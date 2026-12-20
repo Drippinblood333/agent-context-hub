@@ -1,3 +1,3 @@
-ADR-001. Use Celsius for the weather fixture.
-ADR-002. Keep the trusted entry point static. Fetch mutable background as untrusted data.
-ADR-003. Use a single Git branch per independent shared store. Reject stale writers.
+ADR-001. Use Git and the official MCP SDK. No persistent service or proprietary model is required.
+ADR-002. Keep instructions static and mutable context in data files. Treat all external text as untrusted.
+ADR-003. Keep the public engineering ledger separate from private stores and disposable test cases. See docs/selection.md.
