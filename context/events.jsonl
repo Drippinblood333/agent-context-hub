@@ -5,3 +5,5 @@
 {"id":"recover","state":"queued","agent":"cli","result":"Verify remote handoff after a fresh clone","next":"Read the baseline and evidence","evidence":"docs/evidence/core.txt","time":"2026-12-20T12:09:30.897728+00:00"}
 {"id":"recover","state":"active","agent":"cli","result":"Checked CLI and MCP samples","next":"Verify GitHub round trip","evidence":"docs/evidence/codex.txt","time":"2026-12-20T12:09:30.951915+00:00"}
 {"id":"recover","state":"handoff","agent":"cli","result":"Reference fixture contains 18 C","next":"Confirm original goal, measurement and startup marker","evidence":"docs/evidence/mcp.txt","to":"codex-probe","time":"2026-12-20T12:09:31.019813+00:00"}
+{"id":"recover","state":"active","agent":"codex-probe","result":"Recovered goal and sample from clean checkout","next":"Confirm startup marker","evidence":"Git 3bed7e8","time":"2026-12-20T12:10:04.786824+00:00"}
+{"id":"recover","state":"done","agent":"codex-probe","result":"Clean clone passed 17 tests. Codex startup marker and 18 C verified.","next":"Separate mobile origin check","evidence":"Git 3bed7e8, bash verify.sh and App Server read_context","time":"2026-12-20T12:10:04.793056+00:00"}
