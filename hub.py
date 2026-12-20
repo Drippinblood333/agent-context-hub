@@ -21,7 +21,7 @@ TRANSITIONS = {
 IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 MAX_PACKET = 32 * 1024
 SECRET = re.compile(
-    r"-----BEGIN (?:[A-Z0-9 ]* )?PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]{20,}"
+    r"-----BEGIN (?:[A-Z0-9 ]* )?PRIVATE KEY-----|(?<![A-Za-z0-9])(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]{20,}"
     r"|authorization\s*:\s*bearer\s+\S+|https?://[^/\s]+:[^/\s]+@",
     re.IGNORECASE,
 )

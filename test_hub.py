@@ -199,6 +199,18 @@ class TestLedger(unittest.TestCase):
                 stale.save()
         self.assertEqual(hub.read(self.source)["status"], "status.md")
 
+    def test_push_only_rewrite_is_rejected(self):
+        bare = self.seed()
+        with store.open_store(self.source, write=True) as writer:
+            writer.git("config", "url.https://example.invalid/.pushInsteadOf", str(bare))
+            with self.assertRaisesRegex(store.StoreError, "unexpected Git URL"):
+                writer.check_urls()
+
+    def test_metadata_must_be_available_before_use(self):
+        for raw in ("[]", "null", "not json", '[null,"private","main"]'):
+            with patch("store.run", return_value=raw), self.assertRaises(store.StoreError):
+                store.destination("github:a/r", self.root)
+
     def test_reseed_is_never_an_overwrite(self):
         self.seed()
         self.send("queued")

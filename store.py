@@ -133,12 +133,18 @@ def destination(source, cwd):
         "--jq",
         "[.full_name,.visibility,.default_branch]",
     )
-    name, visibility, default = json.loads(raw)
+    try:
+        name, visibility, default = json.loads(raw)
+    except (TypeError, ValueError):
+        raise StoreError("cannot verify repository metadata") from None
     check(
-        name.lower() == repo.lower() and visibility == "private",
+        isinstance(name, str) and name.lower() == repo.lower() and visibility == "private",
         "shared writes require a private repository with the exact configured name",
     )
-    check(default and "refs/heads/" + default != REF, "unsafe default branch")
+    check(
+        isinstance(default, str) and default and "refs/heads/" + default != REF,
+        "unsafe default branch",
+    )
     return "https://github.com/" + repo + ".git"
 
 
@@ -148,10 +154,8 @@ class Git:
         self.source = source
         self.git("init", "--quiet", "--bare")
         self.url = destination(source, cwd)
-        check(
-            self.git("ls-remote", "--get-url", self.url).strip() == self.url,
-            "unexpected Git URL rewrite",
-        )
+        self.git("remote", "add", "ledger", self.url)
+        self.check_urls()
         self.files = {}
         self.revision = ""
         if seed:
@@ -176,10 +180,17 @@ class Git:
             check(name == LOG or self.files[name].strip(), "empty note")
         check(set(self.files) == set(NAMES), "incomplete data branch")
 
+    def check_urls(self):
+        for flags in ([], ["--push"]):
+            urls = self.git("remote", "get-url", *flags, "--all", "ledger").splitlines()
+            check(urls == [self.url], "unexpected Git URL rewrite or additional destination")
+
     def git(self, *args, data=None):
         return run(
             self.cwd,
             "git",
+            "-c",
+            "http.followRedirects=false",
             "-c",
             "user.name=Context Ledger",
             "-c",
@@ -199,12 +210,13 @@ class Git:
         parent = ["-p", self.revision] if self.revision else []
         tip = self.git("commit-tree", tree, *parent, "-m", "Record context revision").strip()
         check(self.url == destination(self.source, self.cwd), "destination changed")
+        self.check_urls()
         # Exact lease, including an empty lease on seed. tip always extends the expected parent.
         self.git(
             "push",
             "--quiet",
             "--force-with-lease=" + REF + ":" + self.revision,
-            self.url,
+            "ledger",
             tip + ":" + REF,
         )
         check(
