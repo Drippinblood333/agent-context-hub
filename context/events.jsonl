@@ -2,3 +2,6 @@
 {"id": "sample", "state": "active", "agent": "demo", "result": "Reading", "next": "Verify units", "evidence": "synthetic", "time": "2026-12-20T11:49:16.018884+00:00"}
 {"id": "sample", "state": "done", "agent": "demo", "result": "Fixture contains 18 C", "next": "Chart sample", "evidence": "synthetic", "time": "2026-12-20T11:49:16.064402+00:00"}
 {"id": "chart", "state": "queued", "agent": "demo", "result": "Plot sample", "next": "Select scale", "evidence": "synthetic", "time": "2026-12-20T11:49:16.113957+00:00"}
+{"id":"recover","state":"queued","agent":"cli","result":"Verify remote handoff after a fresh clone","next":"Read the baseline and evidence","evidence":"docs/evidence/core.txt","time":"2026-12-20T12:09:30.897728+00:00"}
+{"id":"recover","state":"active","agent":"cli","result":"Checked CLI and MCP samples","next":"Verify GitHub round trip","evidence":"docs/evidence/codex.txt","time":"2026-12-20T12:09:30.951915+00:00"}
+{"id":"recover","state":"handoff","agent":"cli","result":"Reference fixture contains 18 C","next":"Confirm original goal, measurement and startup marker","evidence":"docs/evidence/mcp.txt","to":"codex-probe","time":"2026-12-20T12:09:31.019813+00:00"}
