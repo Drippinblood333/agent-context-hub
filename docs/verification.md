@@ -1,6 +1,10 @@
 # Verification · 2026-12-20 UTC
 
-## What ran
+## Final regression · 074db34
+
+[19/19 core tests](evidence/final/core.txt), [20/20 Codex App Server trials](evidence/final/codex.txt) and [5/5 Python SDK trials](evidence/final/mcp.txt) passed after separating the fixtures and checking push-only URL rewrites and missing repository metadata. No manual prompt transfers, repeated context explanations or manual repairs in the 25 scripted trials. Both rounds exercise the same scenarios. Do not pool them as independent evidence of model reliability.
+
+## Initial run · ffce569
 
 |Experiment|Observed|Boundary|
 |---|---|---|

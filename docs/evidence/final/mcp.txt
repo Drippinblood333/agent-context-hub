@@ -1,0 +1,6 @@
+PASS 1/5 CLI -> MCP SDK -> fresh CLI 4a19dd68b66a8a72262125701d5bc0f67affd269
+PASS 2/5 CLI -> MCP SDK -> fresh CLI d89ce8136def63c15d2352a16cef4bcbf62d6d36
+PASS 3/5 CLI -> MCP SDK -> fresh CLI fcfbacf76e4ddffb438fd4d020735deef1a4947e
+PASS 4/5 CLI -> MCP SDK -> fresh CLI d5917f3b9e709ae731971f6154cb94ccadc679bb
+PASS 5/5 CLI -> MCP SDK -> fresh CLI 8c76f5efdb4134cd28aebe126ce225cbce43e03b
+PASS fresh read-only MCP recovered final result, stale MCP write rejected
